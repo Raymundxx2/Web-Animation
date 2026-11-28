@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Task 6.1 - SVG Text Art</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #e8ede7;
+            color: #174c43;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #55746a;
+        }
+
+        .artwork {
+            width: fit-content;
+            max-width: 95%;
+            margin: 30px auto;
+            background: #f5f5ed;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #00000015;
+        }
+
+        svg {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px 0 30px;
+            background: #174c43;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #328477;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>SVG Text Art</h1>
+    <p>Learning Task 6.1 | Web Animation</p>
+
+    <div class="artwork">
+
+        <svg width="900" height="780"
+             viewBox="0 0 900 780"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <!-- Invisible mountain paths -->
+            <defs>
+
+                <path id="mountain1"
+                    d="M70 620 L290 280 L390 425
+                       L565 95 L840 620"/>
+
+                <path id="mountain2"
+                    d="M115 620 L290 350 L395 500
+                       L565 180 L795 620"/>
+
+                <path id="mountain3"
+                    d="M165 620 L290 430 L400 570
+                       L565 265 L745 620"/>
+
+                <path id="mountain4"
+                    d="M220 620 L290 510 L365 620"/>
+
+                <path id="mountain5"
+                    d="M450 620 L565 355 L695 620"/>
+
+                <path id="mountain6"
+                    d="M505 620 L565 465 L645 620"/>
+
+            </defs>
+
+            <!-- Artwork title -->
+            <text x="450" y="45"
+                  text-anchor="middle"
+                  font-size="21"
+                  letter-spacing="6"
+                  fill="#55746a">
+                THE JOURNEY TO SUCCESS
+            </text>
+
+            <!-- Outer mountain -->
+            <text font-size="29"
+                  font-weight="bold"
+                  fill="#174c43">
+
+                <textPath href="#mountain1"
+                          textLength="1390"
+                          lengthAdjust="spacingAndGlyphs">
+                    EVERY GREAT JOURNEY BEGINS WITH A SINGLE STEP • KEEP CLIMBING • NEVER GIVE UP •
+                </textPath>
+
+            </text>
+
+            <!-- Second mountain layer -->
+            <text font-size="25"
+                  font-weight="bold"
+                  fill="#328477">
+
+                <textPath href="#mountain2"
+                          textLength="1150"
+                          lengthAdjust="spacingAndGlyphs">
+                    BELIEVE IN YOURSELF • EMBRACE THE CHALLENGE • RISE ABOVE YOUR FEARS •
+                </textPath>
+
+            </text>
+
+            <!-- Third mountain layer -->
+            <text font-size="22"
+                  fill="#638b65">
+
+                <textPath href="#mountain3"
+                          textLength="900"
+                          lengthAdjust="spacingAndGlyphs">
+                    STAY STRONG • TRUST YOUR JOURNEY • DREAM BIG • MOVE FORWARD •
+                </textPath>
+
+            </text>
+
+            <!-- Small mountain -->
+            <text font-size="19"
+                  font-weight="bold"
+                  fill="#328477">
+
+                <textPath href="#mountain4"
+                          textLength="250"
+                          lengthAdjust="spacingAndGlyphs">
+                    COURAGE • HOPE • FAITH
+                </textPath>
+
+            </text>
+
+            <!-- Inner mountain -->
+            <text font-size="23"
+                  font-weight="bold"
+                  fill="#174c43">
+
+                <textPath href="#mountain5"
+                          textLength="550"
+                          lengthAdjust="spacingAndGlyphs">
+                    DETERMINATION • PATIENCE • DISCIPLINE
+                </textPath>
+
+            </text>
+
+            <!-- Mountain center -->
+            <text font-size="24"
+                  font-weight="bold"
+                  fill="#638b65">
+
+                <textPath href="#mountain6"
+                          textLength="325"
+                          lengthAdjust="spacingAndGlyphs">
+                    KEEP MOVING FORWARD
+                </textPath>
+
+            </text>
+
+            <!-- Main quotation -->
+            <text x="450" y="680"
+                  text-anchor="middle"
+                  font-size="25"
+                  font-weight="bold"
+                  fill="#174c43">
+                ONE STEP AT A TIME – ONE DREAM AT A TIME
+            </text>
+
+            <!-- Bottom message -->
+            <text x="450" y="735"
+                  text-anchor="middle"
+                  font-size="13"
+                  letter-spacing="4"
+                  fill="#55746a">
+                PERSEVERANCE • GROWTH • SUCCESS
+            </text>
+
+        </svg>
+
+    </div>
+
+    <a href="../index.html" class="back-button">
+        Back to Portfolio
+    </a>
+
+</body>
+</html>
