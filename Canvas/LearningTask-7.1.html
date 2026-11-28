@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Task 7.1 - Canvas Graphical Art</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 35px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, 226px);
+            justify-content: center;
+            gap: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #a78bfa;
+            box-shadow: 0 0 20px rgba(167, 139, 250, 0.2);
+        }
+
+        canvas {
+            display: block;
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            margin: auto;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            margin: 15px 0 5px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 12px 22px;
+            background: #334155;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #7c3aed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Gaming &amp; Technology</h1>
+
+    <p class="subtitle">
+        Learning Task 7.1 | HTML5 Canvas Graphical Art
+    </p>
+
+    <div class="gallery">
+
+        <div class="card">
+            <canvas id="controller" width="200" height="200"></canvas>
+            <h3>1. Gaming Controller</h3>
+        </div>
+
+        <div class="card">
+            <canvas id="monitor" width="200" height="200"></canvas>
+            <h3>2. Gaming Monitor</h3>
+        </div>
+
+        <div class="card">
+            <canvas id="keyboard" width="200" height="200"></canvas>
+            <h3>3. Mechanical Keyboard</h3>
+        </div>
+
+        <div class="card">
+            <canvas id="mouse" width="200" height="200"></canvas>
+            <h3>4. Gaming Mouse</h3>
+        </div>
+
+        <div class="card">
+            <canvas id="headset" width="200" height="200"></canvas>
+            <h3>5. Gaming Headset</h3>
+        </div>
+
+        <div class="card">
+            <canvas id="phone" width="200" height="200"></canvas>
+            <h3>6. Smartphone</h3>
+        </div>
+
+        <div class="card">
+            <canvas id="laptop" width="200" height="200"></canvas>
+            <h3>7. Gaming Laptop</h3>
+        </div>
+
+        <div class="card">
+            <canvas id="pc" width="200" height="200"></canvas>
+            <h3>8. Gaming PC</h3>
+        </div>
+
+    </div>
+
+    <a href="../index.html" class="back-button">
+        &larr; Back to Portfolio
+    </a>
+
+    <script>
+
+        // Color palette
+        const bg = "#11152c";
+        const body = "#475569";
+        const dark = "#1e293b";
+        const cyan = "#22d3ee";
+        const purple = "#a78bfa";
+        const pink = "#f472b6";
+
+        // Get Canvas drawing context
+        function getCanvas(id) {
+            return document.getElementById(id).getContext("2d");
+        }
+
+        // Draw rounded rectangles
+        function rect(c, x, y, w, h, r, color) {
+            c.beginPath();
+            c.roundRect(x, y, w, h, r);
+            c.fillStyle = color;
+            c.fill();
+        }
+
+        // Draw circles
+        function circle(c, x, y, r, color) {
+            c.beginPath();
+            c.arc(x, y, r, 0, Math.PI * 2);
+            c.fillStyle = color;
+            c.fill();
+        }
+
+        // Draw lines
+        function line(c, points, color, width) {
+            c.beginPath();
+
+            points.forEach((p, i) => {
+                if (i === 0) {
+                    c.moveTo(p[0], p[1]);
+                } else {
+                    c.lineTo(p[0], p[1]);
+                }
+            });
+
+            c.strokeStyle = color;
+            c.lineWidth = width;
+            c.lineCap = "round";
+            c.lineJoin = "round";
+            c.stroke();
+        }
+
+        // Draw polygons
+        function polygon(c, points, color) {
+            c.beginPath();
+
+            points.forEach((p, i) => {
+                if (i === 0) {
+                    c.moveTo(p[0], p[1]);
+                } else {
+                    c.lineTo(p[0], p[1]);
+                }
+            });
+
+            c.closePath();
+            c.fillStyle = color;
+            c.fill();
+        }
+
+        // Common artwork background
+        function background(c) {
+            c.fillStyle = bg;
+            c.fillRect(0, 0, 200, 200);
+
+            circle(c, 100, 100, 75, "#1c2140");
+
+            c.beginPath();
+            c.ellipse(100, 167, 65, 8, 0, 0, Math.PI * 2);
+            c.fillStyle = "#0b1020";
+            c.fill();
+        }
+
+
+        // ====================================
+        // 1. GAMING CONTROLLER
+        // ====================================
+
+        function drawController() {
+            const c = getCanvas("controller");
+
+            background(c);
+
+            // Controller body
+            c.beginPath();
+            c.moveTo(55, 60);
+            c.bezierCurveTo(25, 60, 20, 145, 39, 149);
+            c.lineTo(75, 123);
+            c.lineTo(125, 123);
+            c.lineTo(161, 149);
+            c.bezierCurveTo(180, 145, 175, 60, 145, 60);
+            c.closePath();
+
+            c.fillStyle = dark;
+            c.fill();
+
+            c.strokeStyle = purple;
+            c.lineWidth = 4;
+            c.stroke();
+
+            // Directional pad
+            rect(c, 42, 85, 35, 11, 2, purple);
+            rect(c, 54, 73, 11, 35, 2, purple);
+
+            // Analog sticks
+            circle(c, 83, 113, 10, bg);
+            circle(c, 117, 113, 10, bg);
+
+            // Action buttons
+            circle(c, 145, 76, 6, "#4ade80");
+            circle(c, 158, 89, 6, "#f87171");
+            circle(c, 132, 89, 6, "#60a5fa");
+            circle(c, 145, 102, 6, "#facc15");
+
+            // LED indicator
+            rect(c, 87, 72, 26, 5, 2, cyan);
+        }
+
+
+        // ====================================
+        // 2. GAMING MONITOR
+        // ====================================
+
+        function drawMonitor() {
+            const c = getCanvas("monitor");
+
+            background(c);
+
+            // Monitor frame and screen
+            rect(c, 20, 39, 160, 105, 7, body);
+            rect(c, 27, 46, 146, 86, 3, bg);
+
+            // Screen wallpaper
+            polygon(c, [
+                [27,112], [72,46], [115,46],
+                [60,132], [27,132]
+            ], purple);
+
+            polygon(c, [
+                [78,132], [138,46], [173,46],
+                [173,82], [137,132]
+            ], cyan);
+
+            // Monitor stand
+            rect(c, 93, 144, 14, 19, 2, body);
+            rect(c, 65, 161, 70, 7, 3, body);
+
+            // Power indicator
+            circle(c, 100, 138, 2, cyan);
+        }
+
+
+        // ====================================
+        // 3. MECHANICAL KEYBOARD
+        // ====================================
+
+        function drawKeyboard() {
+            const c = getCanvas("keyboard");
+
+            background(c);
+
+            // Keyboard frame
+            rect(c, 12, 62, 176, 80, 10, body);
+            rect(c, 18, 68, 164, 66, 5, bg);
+
+            const colors = [cyan, purple, pink];
+
+            // RGB keyboard keys
+            for (let row = 0; row < 4; row++) {
+                for (let col = 0; col < 12; col++) {
+
+                    // Leave room for the spacebar
+                    if (row === 3 && col >= 3 && col <= 8) {
+                        continue;
+                    }
+
+                    rect(
+                        c,
+                        22 + col * 13,
+                        73 + row * 14,
+                        10,
+                        10,
+                        2,
+                        colors[Math.floor(col / 4)]
+                    );
+                }
+            }
+
+            // Spacebar
+            rect(c, 65, 115, 70, 10, 2, cyan);
+
+            // RGB bottom lighting
+            rect(c, 23, 136, 154, 3, 1, purple);
+        }
+
+
+        // ====================================
+        // 4. GAMING MOUSE
+        // ====================================
+
+        function drawMouse() {
+            const c = getCanvas("mouse");
+
+            background(c);
+
+            // Mouse body
+            rect(c, 60, 30, 80, 137, 39, body);
+            rect(c, 65, 35, 70, 127, 34, dark);
+
+            // Left and right button divider
+            line(c, [
+                [100,36], [100,90]
+            ], bg, 3);
+
+            // Scroll wheel
+            rect(c, 94, 51, 12, 24, 6, cyan);
+
+            // RGB lighting
+            line(c, [
+                [70,109], [76,142], [100,156],
+                [124,142], [130,109]
+            ], purple, 4);
+
+            // Mouse logo
+            polygon(c, [
+                [100,106], [90,122],
+                [100,132], [110,122]
+            ], pink);
+        }
+
+
+        // ====================================
+        // 5. GAMING HEADSET
+        // ====================================
+
+        function drawHeadset() {
+            const c = getCanvas("headset");
+
+            background(c);
+
+            // Headband
+            c.beginPath();
+            c.arc(100, 94, 58, Math.PI, 0);
+            c.strokeStyle = body;
+            c.lineWidth = 16;
+            c.stroke();
+
+            // Headband accent
+            c.beginPath();
+            c.arc(100, 94, 58, Math.PI, 0);
+            c.strokeStyle = purple;
+            c.lineWidth = 4;
+            c.stroke();
+
+            // Ear cups
+            rect(c, 31, 85, 33, 64, 12, dark);
+            rect(c, 136, 85, 33, 64, 12, dark);
+
+            // RGB ear cup lights
+            rect(c, 33, 96, 8, 42, 4, cyan);
+            rect(c, 159, 96, 8, 42, 4, cyan);
+
+            // Microphone arm
+            line(c, [
+                [151,140], [151,158], [113,167]
+            ], body, 6);
+
+            // Microphone
+            rect(c, 102, 162, 23, 10, 5, purple);
+        }
+
+
+        // ====================================
+        // 6. SMARTPHONE
+        // ====================================
+
+        function drawPhone() {
+            const c = getCanvas("phone");
+
+            background(c);
+
+            // Smartphone body
+            rect(c, 57, 20, 86, 160, 14, body);
+            rect(c, 62, 25, 76, 150, 10, bg);
+
+            // Screen wallpaper
+            c.save();
+
+            c.beginPath();
+            c.roundRect(62, 25, 76, 150, 10);
+            c.clip();
+
+            polygon(c, [
+                [62,95], [119,25], [138,25],
+                [138,87], [70,175], [62,165]
+            ], purple);
+
+            polygon(c, [
+                [62,140], [138,55], [138,95],
+                [80,175], [62,175]
+            ], cyan);
+
+            c.restore();
+
+            // Front camera
+            rect(c, 87, 30, 26, 8, 4, bg);
+            circle(c, 100, 34, 2, body);
+
+            // Navigation indicator
+            rect(c, 84, 166, 32, 3, 2, "#ffffff");
+        }
+
+
+        // ====================================
+        // 7. GAMING LAPTOP
+        // ====================================
+
+        function drawLaptop() {
+            const c = getCanvas("laptop");
+
+            background(c);
+
+            // Laptop screen
+            rect(c, 31, 34, 138, 99, 7, body);
+            rect(c, 38, 41, 124, 85, 3, bg);
+
+            // Screen wallpaper
+            polygon(c, [
+                [38,105], [88,41], [120,41],
+                [60,126], [38,126]
+            ], purple);
+
+            polygon(c, [
+                [82,126], [144,41], [162,41],
+                [162,78], [130,126]
+            ], cyan);
+
+            // Laptop base
+            polygon(c, [
+                [31,133], [169,133],
+                [189,158], [11,158]
+            ], body);
+
+            // Keyboard area
+            rect(c, 39, 138, 122, 12, 2, bg);
+
+            for (let i = 0; i < 13; i++) {
+                rect(c, 43 + i * 9, 140, 6, 6, 1, purple);
+            }
+
+            // Touchpad
+            rect(c, 82, 151, 36, 5, 2, bg);
+
+            // Bottom edge
+            rect(c, 11, 158, 178, 6, 3, "#64748b");
+        }
+
+
+        // ====================================
+        // 8. GAMING PC
+        // ====================================
+
+        function drawPC() {
+            const c = getCanvas("pc");
+
+            background(c);
+
+            // PC case
+            rect(c, 49, 22, 102, 153, 8, body);
+            rect(c, 56, 29, 88, 138, 5, bg);
+
+            // Front panel
+            rect(c, 62, 35, 54, 126, 4, "#242b46");
+
+            const fanColors = [cyan, purple, pink];
+            const fanPositions = [59, 99, 139];
+
+            // RGB cooling fans
+            fanPositions.forEach((y, index) => {
+
+                circle(c, 89, y, 19, fanColors[index]);
+                circle(c, 89, y, 15, dark);
+
+                // Fan blades
+                for (let k = 0; k < 5; k++) {
+
+                    c.save();
+                    c.translate(89, y);
+                    c.rotate(k * Math.PI * 2 / 5);
+
+                    c.beginPath();
+                    c.ellipse(
+                        0, -7, 4, 8,
+                        0.6, 0, Math.PI * 2
+                    );
+
+                    c.fillStyle = body;
+                    c.fill();
+                    c.restore();
+                }
+
+                // Fan center
+                circle(c, 89, y, 4, "#94a3b8");
+            });
+
+            // Side panel and RGB strip
+            rect(c, 124, 38, 12, 102, 3, dark);
+            rect(c, 128, 45, 4, 48, 2, cyan);
+
+            // Power button
+            circle(c, 130, 153, 4, purple);
+        }
+
+
+        // Display all eight graphical artworks
+        drawController();
+        drawMonitor();
+        drawKeyboard();
+        drawMouse();
+        drawHeadset();
+        drawPhone();
+        drawLaptop();
+        drawPC();
+
+    </script>
+
+</body>
+</html>
