@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Task 6.2 - SVG Animation</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 35px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #94a3b8;
+        }
+
+        /* Centered SVG artwork */
+        .artwork {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px auto;
+            width: 300px;
+            height: 300px;
+            background: #14112b;
+            border-radius: 18px;
+            box-shadow: 0 0 35px rgba(139, 92, 246, 0.2);
+        }
+
+        .artwork svg {
+            display: block;
+            margin: auto;
+        }
+
+        /* Floating controller */
+        .controller {
+            animation: floating 2.5s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* RGB controller outline */
+        .outline {
+            animation: rgb 5s linear infinite;
+        }
+
+        @keyframes rgb {
+            0%, 100% {
+                stroke: #a78bfa;
+            }
+
+            33% {
+                stroke: #22d3ee;
+            }
+
+            66% {
+                stroke: #f472b6;
+            }
+        }
+
+        /* Rotating background ring */
+        .ring {
+            transform-origin: 150px 150px;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Blinking gaming buttons */
+        .light {
+            animation: pulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.35;
+            }
+        }
+
+        /* Back to portfolio button */
+        .back-button {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #334155;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #7c3aed;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .controller, .outline, .ring, .light {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>SVG Animated Gaming Controller</h1>
+
+    <p>Learning Task 6.2 | Web Animation</p>
+
+    <div class="artwork">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="300"
+             height="300"
+             viewBox="0 0 300 300">
+
+            <!-- Background circle -->
+            <circle cx="150" cy="150" r="105"
+                    fill="none"
+                    stroke="#312e81"
+                    stroke-width="2"/>
+
+            <!-- Animated rotating ring -->
+            <circle class="ring"
+                    cx="150" cy="150" r="125"
+                    fill="none"
+                    stroke="#6355a5"
+                    stroke-dasharray="5 12"/>
+
+            <!-- Controller shadow -->
+            <ellipse cx="150" cy="245"
+                     rx="65" ry="9"
+                     fill="#312e81"/>
+
+            <!-- Gaming controller -->
+            <g class="controller">
+
+                <!-- Controller body -->
+                <path class="outline"
+                      d="M80 100
+                         Q40 100 35 180
+                         Q25 235 60 225
+                         L110 183
+                         H190
+                         L240 225
+                         Q275 235 265 180
+                         Q260 100 220 100
+                         Z"
+                      fill="#242448"
+                      stroke="#a78bfa"
+                      stroke-width="4"/>
+
+                <!-- Directional pad -->
+                <path d="M77 126
+                         H95 V143
+                         H112 V161
+                         H95 V178
+                         H77 V161
+                         H60 V143
+                         H77 Z"
+                      fill="#c4b5fd"/>
+
+                <!-- Green button -->
+                <circle class="light"
+                        cx="218" cy="130" r="9"
+                        fill="#4ade80"/>
+
+                <!-- Red button -->
+                <circle class="light"
+                        cx="237" cy="149" r="9"
+                        fill="#f87171"
+                        style="animation-delay: 0.2s"/>
+
+                <!-- Blue button -->
+                <circle class="light"
+                        cx="199" cy="149" r="9"
+                        fill="#60a5fa"
+                        style="animation-delay: 0.4s"/>
+
+                <!-- Yellow button -->
+                <circle class="light"
+                        cx="218" cy="168" r="9"
+                        fill="#facc15"
+                        style="animation-delay: 0.6s"/>
+
+                <!-- LED indicator -->
+                <rect class="light"
+                      x="130" y="122"
+                      width="40" height="7"
+                      rx="3"
+                      fill="#22d3ee"/>
+
+                <!-- Left analog stick -->
+                <circle cx="121" cy="170" r="13"
+                        fill="#111827"
+                        stroke="#64748b"
+                        stroke-width="2"/>
+
+                <!-- Right analog stick -->
+                <circle cx="179" cy="170" r="13"
+                        fill="#111827"
+                        stroke="#64748b"
+                        stroke-width="2"/>
+
+            </g>
+
+            <!-- Bottom text -->
+            <text x="150" y="280"
+                  fill="#a78bfa"
+                  text-anchor="middle"
+                  font-size="10"
+                  letter-spacing="4">
+                GAME ON
+            </text>
+
+        </svg>
+
+    </div>
+
+    <a href="../index.html" class="back-button">
+        &larr; Back to Portfolio
+    </a>
+
+</body>
+</html>
